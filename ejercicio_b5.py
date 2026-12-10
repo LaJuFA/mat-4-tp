@@ -14,27 +14,54 @@ def ejecutar_b5(csv_path="Steel_industry_data.csv"):
         "NSM"
     ]
     
-    # Extraemos Y como matriz columna (n x 1)
-    Y = df["Usage_kWh"].to_numpy().reshape(-1, 1)
-    
-    # Extraemos los datos de las variables predictoras (n x k)
-    X_datos = df[variables_predictoras].to_numpy()
-    n = len(Y)
-    k = X_datos.shape[1] # k = 4
-    
-    # Armamos la matriz de diseño X agregando una columna de unos al principio para beta_0
-    X = np.c_[np.ones(n), X_datos]
+    # Selección de variables
+    columnas = ["Usage_kWh"] + variables_predictoras
+    datos = df[columnas]
 
-    # 3. Sistema de ecuaciones normales en forma matricial: β = (X^T * X)^-1 * X^T * Y
-    XT = X.T                         # Transpuesta de X
-    XTX = XT @ X                     # Producto matricial (X^T * X)
-    XTX_inv = np.linalg.inv(XTX)     # Inversa de (X^T * X)
-    XTY = XT @ Y                     # Producto matricial (X^T * Y)
-    
-    B = XTX_inv @ XTY                # Matriz de coeficientes Beta (beta_0, beta_1... beta_4)
+    # Vector de respuesta
+    Y = datos["Usage_kWh"].to_numpy().reshape(-1, 1)
 
-    print("=== Forma matricial de la regresion multiple ===")
-    print(B)
+    # Variables explicativas
+    X_datos = datos[variables_predictoras].to_numpy()
+
+    n = len(datos)
+    k = X_datos.shape[1]
+
+    # Construcción de la matriz de diseño
+    X = np.column_stack((np.ones(n), X_datos))
+
+    # Transpuesta
+    XT = X.T
+
+    # Productos matriciales
+    XTX = XT @ X
+    XTY = XT @ Y
+
+    # Mostrar las matrices solicitadas
+    np.set_printoptions(
+        formatter={'float_kind': lambda x: f'{x:.6f}'},
+        linewidth=200
+    )
+
+    print("Dimensión X:", X.shape)
+    print("Dimensión Y:", Y.shape)
+
+    print("\nX^T X:")
+    print(XTX)
+
+    print("\nX^T Y:")
+    print(XTY)
+
+    # Comprobación del rango
+    rank = np.linalg.matrix_rank(X)
+
+    print("\nRango de X:", rank)
+
+    if rank < X.shape[1]:
+        raise ValueError("La matriz X no tiene rango completo.")
+
+    # Resolución del sistema de ecuaciones normales
+    B = np.linalg.solve(XTX, XTY)
 
     # 4. Predicciones (Y_hat) y residuales
     Y_hat = X @ B
