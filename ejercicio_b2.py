@@ -56,7 +56,8 @@ def calcular_regresion_simple(X, Y, x_star=None, alpha=0.05):
     
     # Empaquetamos y retornamos los resultados necesarios para la tabla
     return {
-        "beta_1": beta_1, "beta_0": beta_0, "sigma2": sigma2, "R2": R2, "r": r,
+        "beta_1": beta_1, "beta_0": beta_0, "se_beta1": se_beta1, "n": n,
+        "sigma2": sigma2, "R2": R2, "r": r,
         "ic_beta1": ic_beta1, "ic_beta0": ic_beta0, "icm": icm, "ip": ip
     }
 

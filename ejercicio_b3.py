@@ -2,7 +2,7 @@ from scipy import stats
 from ejercicio_b2 import obtener_resultados_b2
 
 # Se extraen los datos calculados en B2 (desactivando la ventana gráfica si solo se quiere ejecutar el test)
-df, modelos, df_b2 = obtener_resultados_b2("Steel_industry_data.csv", mostrar_grafico=False)
+df, modelos = obtener_resultados_b2("Steel_industry_data.csv")
 
 var_elegida = "Lagging_Current_Reactive.Power_kVarh"
 modelo_elegido = modelos[var_elegida]
